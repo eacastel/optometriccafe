@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-03T11:37:20.502Z",
+  "scope": "Full application lockfile advisory scan, not a penetration test or blanket security clearance",
+  "lockfileSha256": "989f4159da77966fea2fb4aa26ded23dcd86dd3c26857b8b9ce62ea158a23024",
+  "audit": {
+    "auditReportVersion": 2,
+    "vulnerabilities": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 19,
+        "dev": 29,
+        "optional": 39,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 86
+      }
+    }
+  }
+}

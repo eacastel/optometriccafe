@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-03T11:43:17.927Z",
+  "base": "https://optometriccafe.vercel.app",
+  "checks": [
+    {
+      "path": "/.env",
+      "status": 404
+    },
+    {
+      "path": "/.git/config",
+      "status": 404
+    },
+    {
+      "path": "/wp-config.php",
+      "status": 403
+    },
+    {
+      "path": "/private-exports/",
+      "status": 404
+    },
+    {
+      "path": "/private-exports/launch-2026-12-03/cloudflare-api-token",
+      "status": 404
+    },
+    {
+      "path": "/docs/images-pre-launch/IMG_3853.jpeg",
+      "status": 404
+    }
+  ],
+  "faviconStatus": 200,
+  "passed": true
+}

@@ -1,8 +1,8 @@
 # URL Preservation and Redirects
 
-Updated November 9, 2026. No production cutover authorized.
+Updated December 3, 2026. Owner launch approval received; production cutover has not been performed.
 
-Latest candidate check: 165 variants pass, including every known record's `p` and `page_id` entry points with UTMs/gclid, slash/AMP aliases and uppercase AMP controls. Analytics' original 84-row matrix is also reconciled: all 81 candidate-testable rows pass; three HTTP/www hosting checks remain pending. Evidence: `migration-http-verification.json` and `analytics-matrix-verification.json`.
+Latest candidate check: 177 variants pass on application `532f12b`, including every known record's `p` and `page_id` entry points with UTMs/gclid, slash/AMP aliases and uppercase AMP controls. Evidence: `launch-http-verification-2026-12-03.json`. The original November 9 `migration-http-verification.json` and 84-row `analytics-matrix-verification.json` remain historical baselines; production HTTP/www hosting checks remain pending.
 
 ## Preserve
 
@@ -12,11 +12,11 @@ In particular, **do not consolidate** `/contact-us/`, `/featured-reviews/`, `/op
 
 ## Redirect
 
-`data/redirects.json` is the executable exact-path map, with provenance for each rule. `proxy.ts` applies it with HTTP **301**, preserving unrelated query parameters. Slash and no-slash aliases resolve directly to the final trailing-slash destination, without the old Gunnar/computer-glasses chain.
+`data/redirects.json` is the executable map of 37 exact-path rules, with provenance for each rule. `proxy.ts` applies it with HTTP **301**, preserving unrelated query parameters. Slash and no-slash aliases resolve directly to the final trailing-slash destination, without the old Gunnar/computer-glasses chain.
 
 Rules include:
 
-- All 16 June Redirection plugin aliases.
+- All 16 enabled Redirection plugin aliases, rechecked read-only against the current WordPress database on December 3.
 - Two broken contextual links found in the live articles: `/sports-glasses-sunglasses/` and `/optometry-services-beverly-hills/` now reach their corresponding existing service pages. Both were 404 on the source site.
 - Three October gender/children eyeglasses aliases.
 - `/reviews/`, `/category/blog/`, and `/preparing-for-eye-exam-beverly-hills/`.
@@ -26,8 +26,11 @@ Rules include:
 - `/category/blog/page/<number>/` redirects to `/blog/`, matching the existing MU plugin.
 - Old `/author/morteza/page/<number>/` archives redirect to the noindex author archive, which now lists all 26 articles without pagination.
 - WordPress `?p=<known id>` and `?page_id=<known id>` resolve to their retained pages. `?s=` opens functional site search.
+- Seven historical `_wp_old_slug` entries for published pages/posts, recovered from the current database. Six previously missing aliases were added: `/when-should-i-get-my-eyes-checked/`, `/signs-you-may-need-glasses/`, `/the-value-of-gaming-and-computer-glasses/`, `/how-to-increase-the-accuracy-of-your-eye-exam/`, `/beverly-hills-shopping-in-style/`, and `/beverly-hills-eyewear/`. The seventh was already mapped.
 
 The clean `/prescription-glasses/` alias consistently targets the prescription service page, even with UTMs. Analytics observed WordPress sometimes guessing a different article for the query-string variant; this inconsistency is not reproduced.
+
+Direct `/blog/page/2/` remains a 200 page with its own matching canonical and second-page articles, verified on WordPress and the preview. It is not the old `/category/blog/page/2/` alias.
 
 ## Canonicals
 
@@ -35,6 +38,8 @@ Keep the existing HTTPS apex domain and trailing slash for content paths. Page c
 
 Vercel must redirect the `www` domain and HTTP requests to the production HTTPS apex domain. This hosting configuration has **not** been changed here.
 
-## Remaining Gate
+## Remaining Work
 
-The June plugin export, November public checks and analytics agent's read-only Apache/MU-plugin findings are covered. They are **not proof of every current database/plugin/CDN redirect**. Before launch, obtain the full current rules/export and the analytics must-keep list, compare against this manifest, and run `npm run test:migration` against the final preview. Keep redirects in place after launch and monitor 404s and landing-page performance.
+December 3 source comparison found no added, removed or changed WordPress content records. Current Apache/vhost routing, routing MU plugins, all 16 enabled Redirection entries and seven published-record old slugs were inspected read-only. Analytics' retained GSC evidence confirms all 18 URLs with clicks in its August 29-November 26 window are in the 45-URL keep-same matrix.
+
+Authenticated Cloudflare access is still required to export and reconcile its private DNS, Page Rules, Single Redirects and applicable account-level Bulk Redirects. Public edge IPs are not a DNS rollback snapshot. These checks are **not proof of every active CDN rule**. After reconciliation, configure and verify the production apex/www HTTPS behavior, rerun the HTTP audit on the production hostname, confirm indexability and coordinate the real analytics receipt. Keep redirects in place after launch and monitor 404s and landing-page performance.

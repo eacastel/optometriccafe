@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-03T11:28:18.891Z",
+  "passed": true,
+  "scope": "External Schema.org vocabulary validation, not a Google rich-result eligibility or production-indexing guarantee. No product price or review aggregate invented.",
+  "results": [
+    {
+      "path": "/",
+      "externalValidator": "Schema.org Schema Markup Validator",
+      "checkedAt": "2026-12-03T11:28:18.658Z",
+      "errors": 0,
+      "warnings": 0,
+      "summary": "Detected\n0 ERRORS0 WARNINGS2 ITEMS\nWebPage\n0 ERRORS0 WARNINGS1 ITEM\nBreadcrumbList\n0 ERRORS0 WARNINGS1 ITEM\nplay_arrow\nVALIDATE",
+      "url": "https://validator.schema.org/?hl=en#url=https%3A%2F%2Foptometriccafe.vercel.app%2F"
+    },
+    {
+      "path": "/sunglasses-beverly-hills/",
+      "externalValidator": "Schema.org Schema Markup Validator",
+      "checkedAt": "2026-12-03T11:28:18.746Z",
+      "errors": 0,
+      "warnings": 0,
+      "summary": "Detected\n0 ERRORS0 WARNINGS2 ITEMS\nWebPage\n0 ERRORS0 WARNINGS1 ITEM\nBreadcrumbList\n0 ERRORS0 WARNINGS1 ITEM\nplay_arrow\nVALIDATE",
+      "url": "https://validator.schema.org/?hl=en#url=https%3A%2F%2Foptometriccafe.vercel.app%2Fsunglasses-beverly-hills%2F"
+    },
+    {
+      "path": "/replacement-lenses-existing-frames-beverly-hills/",
+      "externalValidator": "Schema.org Schema Markup Validator",
+      "checkedAt": "2026-12-03T11:28:18.826Z",
+      "errors": 0,
+      "warnings": 0,
+      "summary": "Detected\n0 ERRORS0 WARNINGS2 ITEMS\nWebPage\n0 ERRORS0 WARNINGS1 ITEM\nBreadcrumbList\n0 ERRORS0 WARNINGS1 ITEM\nplay_arrow\nVALIDATE",
+      "url": "https://validator.schema.org/?hl=en#url=https%3A%2F%2Foptometriccafe.vercel.app%2Freplacement-lenses-existing-frames-beverly-hills%2F"
+    }
+  ]
+}

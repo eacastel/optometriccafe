@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-03T10:46:14.323Z",
+  "baselineFile": "data/wordpress-source.json",
+  "baselineSha256": "0535da5df239e07ab9530f88658e78a3124f421ef51f05fdd2c2131efaa981ab",
+  "candidateFile": "public/tmp/launch-readiness-2026-12-03/wordpress-source.json",
+  "candidateSha256": "1ff996bddadc3602289d1f4452d022bfa69399d9bd4f7dd50fb7403ae0f085fb",
+  "passed": true,
+  "baselineCapturedAt": "2026-11-05T18:04:06.067Z",
+  "candidateCapturedAt": "2026-12-03T10:45:59.675Z",
+  "baselineRecords": 46,
+  "candidateRecords": 46,
+  "candidatePosts": 26,
+  "added": [],
+  "removed": [],
+  "changed": [],
+  "sitemaps": {
+    "before": 45,
+    "after": 45,
+    "added": [],
+    "removed": []
+  },
+  "identityChanges": []
+}
