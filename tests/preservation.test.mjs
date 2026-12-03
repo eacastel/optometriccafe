@@ -29,6 +29,16 @@ test("Customer exports are excluded from public source and deployment uploads", 
       file,
     );
 });
+test("Favicon is a valid 48px ICO containing the source-logo PNG derivative", async () => {
+  const ico = await readFile("public/favicon.ico");
+  assert.equal(ico.readUInt16LE(0), 0);
+  assert.equal(ico.readUInt16LE(2), 1);
+  assert.equal(ico.readUInt16LE(4), 1);
+  assert.equal(ico[6], 48);
+  assert.equal(ico[7], 48);
+  assert.equal(ico.readUInt32LE(18), 22);
+  assert.deepEqual([...ico.subarray(22, 30)], [137, 80, 78, 71, 13, 10, 26, 10]);
+});
 test("Homepage design sections preserve the entire source copy and links exactly once", async () => {
   const home = items.find((item) => item.path === "/");
   const fragments = await read("data/home-content.json");

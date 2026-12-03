@@ -324,7 +324,7 @@ export default function Home() {
             <article className="review-card" key={review.name}>
               <ReviewStars />
               <blockquote>{review.quote}</blockquote>
-              <a className="home-review-source" href={profiles.googleBusinessUrl} target="_blank" rel="noopener noreferrer" data-review-source="google" aria-label="Open Optometric Cafe on Google Maps">
+              <a className="home-review-source" href={profiles.googleBusinessUrl} target="_blank" rel="noopener noreferrer" data-review-source="google" data-cta-text="Open Optometric Cafe on Google Maps">
               <div className="review-person">
                 <span className="review-avatar" aria-hidden="true">
                   {review.name[0]}

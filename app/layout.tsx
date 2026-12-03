@@ -9,6 +9,7 @@ import { Footer, Header, JsonLd } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   metadataBase: new URL(business.url),
+  icons: { icon: { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" } },
   verification: siteIdentity.verification,
   title: {
     default: "Optometric Cafe | Beverly Hills Eyewear & Fittings",

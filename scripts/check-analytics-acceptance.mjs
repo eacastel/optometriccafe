@@ -98,6 +98,7 @@ async function clickEvent(selector, name, interest, keyboard = false) {
     a.addEventListener("click", (e) => e.preventDefault(), { once: true }),
   );
   const label =
+    ((await anchor.getAttribute("data-review-source")) && (await anchor.getAttribute("data-cta-text"))) ||
     (await anchor.getAttribute("aria-label")) || (await anchor.innerText());
   if (keyboard) {
     await anchor.focus();

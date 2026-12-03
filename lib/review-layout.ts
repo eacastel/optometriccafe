@@ -40,7 +40,7 @@ export function layoutReviewTiles(html: string, profiles: Profiles, additions?: 
       const link = $("<a>").addClass("review-source-link").attr({
         href: url, target: "_blank", rel: "noopener noreferrer",
         "data-review-source": source === "yelp" ? "yelp" : "google",
-        "aria-label": source === "yelp" ? "Open Optometric Cafe on Yelp" : "Open Optometric Cafe on Google Maps",
+        "data-cta-text": source === "yelp" ? "Open Optometric Cafe on Yelp" : "Open Optometric Cafe on Google Maps",
       });
       attribution.wrap(link);
       if (source !== "archive") {

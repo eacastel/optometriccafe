@@ -18,10 +18,15 @@ export function AnalyticsLinks() {
       if (!(anchor instanceof HTMLAnchorElement)) return;
       const payload = classifyClick(anchor.href, window.location.href, anchor.dataset.reviewSource);
       if (!payload) return;
+      const reviewLabel = payload.event === "oc_review_click" &&
+        ["google", "yelp"].includes(anchor.dataset.reviewSource || "")
+        ? anchor.dataset.ctaText
+        : "";
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         ...payload,
         cta_text: (
+          reviewLabel ||
           anchor.getAttribute("aria-label") ||
           anchor.innerText ||
           anchor.textContent ||

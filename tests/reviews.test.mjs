@@ -56,6 +56,8 @@ test("Each tile links safely to its attributed business profile", () => {
     assert.equal(link.attr("rel"), "noopener noreferrer");
     assert.equal(link.find("img").attr("alt"), platform === "google" ? "Google Maps" : "Yelp");
     assert.equal(link.attr("data-review-source"), platform);
+    assert.equal(link.attr("aria-label"), undefined, "Visible author/source text supplies the accessible name");
+    assert.equal(link.attr("data-cta-text"), platform === "google" ? "Open Optometric Cafe on Google Maps" : "Open Optometric Cafe on Yelp", "Analytics uses a separate generic label, not a reviewer name");
   });
 });
 
