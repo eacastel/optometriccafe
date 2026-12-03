@@ -159,6 +159,15 @@ for (const entry of source.entries) {
     }
   });
 }
+test("Sunglasses seller is attached to the existing Offer, without inventing a price", () => {
+  const product = items.find((item) => item.path === "/sunglasses-beverly-hills/").schemas.find((schema) => schema["@type"] === "Product");
+  assert.ok(!Object.hasOwn(product, "seller"));
+  assert.deepEqual(product.offers.seller, { "@id": "https://optometriccafe.com/#business" });
+  assert.equal(product.offers["@type"], "Offer");
+  assert.equal(product.offers.availability, "https://schema.org/InStoreOnly");
+  assert.ok(!Object.hasOwn(product.offers, "price"));
+});
+
 test("All published WordPress old-slug redirects have explicit equivalent mappings", () => {
   for (const [source, id] of [
     ["/when-should-i-get-my-eyes-checked", 4215],

@@ -325,7 +325,13 @@ for (const item of items) {
       ["WebSite", "ImageObject"].some((t) => types.includes(t))
     )
       continue;
-    graph.push(normalizeSchema(node));
+    const normalized = normalizeSchema(node);
+    if (types.includes("Product") && normalized.seller && normalized.offers?.["@type"] === "Offer") {
+      normalized.offers.seller = normalized.seller;
+      delete normalized.seller;
+      changes.push({ path: item.path, reason: "Move seller from Product to its Offer, where Schema.org defines the property. Preserve the existing offer and business identity without inventing a product price." });
+    }
+    graph.push(normalized);
   }
   if (
     !graph.some((n) =>

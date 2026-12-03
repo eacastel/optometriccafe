@@ -247,7 +247,7 @@ for (const path of links) {
   const response = await get(path);
   assert.equal(response.status, 200, `Internal link: ${path}`);
 }
-const sitemapResponse = await get("/sitemap.xml");
+const sitemapXml = await (await get("/sitemap.xml")).text();
 for (const path of ["/services/", "/visit/"]) {
   const response = await get(path);
   assert.equal(response.status, 200, path);
@@ -280,7 +280,7 @@ for (const item of media) {
   });
   assert.equal(response.status, 200, `Legacy media URL: ${item.path}`);
 }
-const sitemap = load(await sitemapResponse.text(), { xml: true });
+const sitemap = load(sitemapXml, { xml: true });
 const urls = sitemap("url > loc")
   .toArray()
   .map((node) => sitemap(node).text());
@@ -299,7 +299,7 @@ const $ = load(await search.text());
 assert.ok($('main a[href="/progressive-glasses-beverly-hills/"]').length);
 assert.ok($('meta[name="robots"]').attr("content").includes("noindex"));
 await writeFile(
-  "docs/migration-http-verification.json",
+  process.env.MIGRATION_AUDIT_OUTPUT || "docs/migration-http-verification.json",
   JSON.stringify(
     {
       checkedAt: new Date().toISOString(),

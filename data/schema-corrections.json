@@ -66,5 +66,9 @@
     "path": "/prescription-eyeglasses-beverly-hills/",
     "reason": "Business node merged with homepage #business. Conflicting descriptions, identities, hours and social handles replaced with current homepage/owner facts.",
     "originalId": "https://optometriccafe.com/prescription-eyeglasses-beverly-hills/"
+  },
+  {
+    "path": "/sunglasses-beverly-hills/",
+    "reason": "Move seller from Product to its Offer, where Schema.org defines the property. Preserve the existing offer and business identity without inventing a product price."
   }
 ]

@@ -632,10 +632,10 @@
           "@type": "Offer",
           "url": "https://optometriccafe.com/sunglasses-beverly-hills/",
           "availability": "https://schema.org/InStoreOnly",
-          "priceCurrency": "USD"
-        },
-        "seller": {
-          "@id": "https://optometriccafe.com/#business"
+          "priceCurrency": "USD",
+          "seller": {
+            "@id": "https://optometriccafe.com/#business"
+          }
         }
       },
       {
