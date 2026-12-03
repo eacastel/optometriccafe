@@ -159,6 +159,20 @@ for (const entry of source.entries) {
     }
   });
 }
+test("All published WordPress old-slug redirects have explicit equivalent mappings", () => {
+  for (const [source, id] of [
+    ["/when-should-i-get-my-eyes-checked", 4215],
+    ["/signs-you-may-need-glasses", 5505],
+    ["/the-value-of-gaming-and-computer-glasses", 6545],
+    ["/how-to-increase-the-accuracy-of-your-eye-exam", 7386],
+    ["/preparing-for-eye-exam-beverly-hills", 7386],
+    ["/beverly-hills-shopping-in-style", 7744],
+    ["/beverly-hills-eyewear", 7744],
+  ]) {
+    assert.equal(redirects.find((rule) => rule.source === source)?.destination, items.find((item) => item.id === id)?.path, source);
+  }
+});
+
 test("Canonical redirects terminate at a real page and never replace a preserved page", () => {
   assert.equal(new Set(redirects.map((r) => r.source)).size, redirects.length);
   for (const rule of redirects) {

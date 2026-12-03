@@ -153,5 +153,35 @@
     "source": "/post-sitemap.xml",
     "destination": "/sitemap.xml",
     "evidence": "WordPress post sitemap entry point"
+  },
+  {
+    "source": "/when-should-i-get-my-eyes-checked",
+    "destination": "/how-often-should-you-get-an-eye-exam/",
+    "evidence": "December 3 read-only _wp_old_slug export, post 4215; live 301 verified"
+  },
+  {
+    "source": "/signs-you-may-need-glasses",
+    "destination": "/prescription-glasses-beverly-hills-choose-frames/",
+    "evidence": "December 3 read-only _wp_old_slug export, post 5505; live 301 verified"
+  },
+  {
+    "source": "/the-value-of-gaming-and-computer-glasses",
+    "destination": "/computer-glasses-digital-eye-strain/",
+    "evidence": "December 3 read-only _wp_old_slug export, post 6545; live 301 verified"
+  },
+  {
+    "source": "/how-to-increase-the-accuracy-of-your-eye-exam",
+    "destination": "/eye-exam-beverly-hills-what-to-expect/",
+    "evidence": "December 3 read-only _wp_old_slug export, post 7386; live 301 verified"
+  },
+  {
+    "source": "/beverly-hills-shopping-in-style",
+    "destination": "/beverly-hills-eyewear-boutique/",
+    "evidence": "December 3 read-only _wp_old_slug export, post 7744; live 301 verified"
+  },
+  {
+    "source": "/beverly-hills-eyewear",
+    "destination": "/beverly-hills-eyewear-boutique/",
+    "evidence": "December 3 read-only _wp_old_slug export, post 7744; live 301 verified"
   }
 ]
