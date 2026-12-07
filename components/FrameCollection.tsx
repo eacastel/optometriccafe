@@ -1,5 +1,5 @@
-import Image from "next/image";
 import photos from "@/data/frame-photography.json";
+import { FramePhoto } from "@/components/FramePhoto";
 
 export function FrameCollection({ category = "all" }: { category?: "all" | "optical" | "sun" }) {
   const selected = photos.filter((photo) => category === "all" || photo.category === category);
@@ -12,8 +12,7 @@ export function FrameCollection({ category = "all" }: { category?: "all" | "opti
       <div className="frame-photo-grid">
         {selected.map((photo) => (
           <figure key={photo.src}>
-            <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}
-              sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 33vw" loading="lazy" />
+            <FramePhoto src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} brand={photo.brand} />
             <figcaption>{photo.brand}</figcaption>
           </figure>
         ))}

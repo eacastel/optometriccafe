@@ -59,6 +59,7 @@ const groups = [
 
 export function Navigation() {
   const [open, setOpen] = useState(false);
+  const [scrollHidden, setScrollHidden] = useState(false);
   const root = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -71,6 +72,22 @@ export function Navigation() {
   useEffect(() => {
     closeMenus();
   }, [pathname]);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    function onScroll() {
+      const y = Math.max(0, window.scrollY);
+      if (y <= (root.current?.offsetHeight ?? 0)) {
+        setScrollHidden(false);
+      } else {
+        // Ignore small movements so the header does not flicker on touch scroll.
+        if (Math.abs(y - lastY) < 8) return;
+        setScrollHidden(y > lastY);
+      }
+      lastY = y;
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => {
     function outside(event: PointerEvent) {
       if (!root.current?.contains(event.target as Node)) closeMenus();
@@ -154,12 +171,22 @@ export function Navigation() {
   return (
     <header
       className="topbar"
+      data-scroll-hidden={scrollHidden && !open ? "" : undefined}
       ref={root}
       onClick={(event) => {
         if ((event.target as Element).closest("a")) closeMenus();
       }}
     >
-      <Link className="brand" href="/" aria-label="Optometric Cafe home">
+      <Link
+        className="brand"
+        href="/"
+        aria-label="Optometric Cafe home"
+        onNavigate={(event) => {
+          if (pathname !== "/") return;
+          event.preventDefault();
+          window.scrollTo({ top: 0 });
+        }}
+      >
         <Image
           src="/images/original_optometric_cafe_logo.png"
           alt="Optometric Cafe"

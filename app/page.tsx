@@ -55,14 +55,16 @@ export default function Home() {
         data={{ "@context": "https://schema.org", "@graph": home.schemas }}
       />
       <section className="editorial-hero" aria-labelledby="home-title">
-        <Image
-          className="hero-art"
-          src="/images/eyewear-editorial.webp"
-          alt="An editorial still life of olive optical frames and tortoiseshell sunglasses"
-          fill
-          sizes="100vw"
-          priority
-        />
+        <div className="hero-media">
+          <Image
+            className="hero-art"
+            src="/images/eyewear-editorial.webp"
+            alt="An editorial still life of olive optical frames and tortoiseshell sunglasses"
+            fill
+            sizes="100vw"
+            priority
+          />
+        </div>
         <div className="hero-inner">
           <div className="hero-copy">
             <p className="eyebrow">
