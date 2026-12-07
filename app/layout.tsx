@@ -5,6 +5,7 @@ import { business } from "@/app/data";
 import businessSchema from "@/data/business-schema.json";
 import siteIdentity from "@/data/site-identity.json";
 import { AnalyticsLinks } from "@/components/AnalyticsLinks";
+import { OptometricAssistant } from "@/components/OptometricAssistant";
 import { Footer, Header, JsonLd } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
@@ -71,6 +72,7 @@ export default function RootLayout({
           {children}
           <Footer />
         </div>
+        <OptometricAssistant />
       </body>
     </html>
   );

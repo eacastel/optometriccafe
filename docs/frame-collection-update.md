@@ -6,6 +6,8 @@ The annotated screenshot `IMG_3853.jpeg` crosses out **Salt, Maui Jim and Lunor*
 
 `data/frame-brands.json` records the exact four approved phrase replacements. The original WordPress snapshot, normalized archived content and original homepage fragments remain unchanged. `lib/brand-content.ts` applies only those explicit corrections for current page presentation and search text. Blog posts, customer quotations, headings, internal links, dates, metadata, URLs and legacy assets are not rewritten. Removing obsolete stock claims is an authorized exception to verbatim rendering, not a loss of the original archive.
 
+The homepage designer grid now shows the same 12 featured names as locally served wordmarks with accessible names. The full stock paragraph remains as text. `data/frame-brand-logos.json` maps the names to trimmed, lossless WebP assets. Artwork sources: [Masunaga](https://masunaga1905.com/en/) (white wordmark rendered in dark for contrast), [Miu Miu](https://www.miumiu.com/us/en/eyewear/c/11192US), [RES/REI](https://www.resrei.com/brand), [ba&sh](https://ba-sh.com/us/), [Prada](https://www.prada.com/us/en.html), [Celine artwork archive](https://commons.wikimedia.org/wiki/File:Celine_logo.svg), [iGreen](https://www.igreeneyewear.us/shop), [Chopard](https://www.chopard.com/en-us), [Oliver Peoples](https://www.oliverpeoples.com/en-us), [MYKITA](https://www.mykita.com/en/press-introduction), [Persol](https://www.persol.com/en-us) and [Revo](https://revo.com/).
+
 ## Images
 
 | Source | Collection | Placement |

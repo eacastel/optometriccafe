@@ -846,9 +846,15 @@ figcaption {
   list-style: none;
 }
 .designer-names li {
-  font-size: 20px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+}
+.designer-names img {
+  display: block;
+  width: min(100%, 144px);
+  height: 40px;
+  object-fit: contain;
 }
 .frame-collection.content-shell {
   max-width: 1240px;
@@ -1972,8 +1978,8 @@ figcaption {
     grid-template-columns: repeat(3, 1fr);
     gap: 24px 14px;
   }
-  .designer-names li {
-    font-size: 16px;
+  .designer-names img {
+    height: 34px;
   }
   .owner-photo {
     max-width: 500px;

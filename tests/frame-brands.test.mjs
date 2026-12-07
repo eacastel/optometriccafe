@@ -7,6 +7,7 @@ import ts from "typescript";
 
 const read = async (path) => JSON.parse(await readFile(path, "utf8"));
 const updates = await read("data/frame-brands.json");
+const logos = await read("data/frame-brand-logos.json");
 const photos = await read("data/frame-photography.json");
 const items = await read("data/site-content.json");
 const copy = await read("data/home-content.json");
@@ -36,6 +37,20 @@ test("Every correction matches exactly one original stock-list phrase", () => {
     assert.ok(after.root().text().includes(edit.after));
     assert.ok(!after.root().text().includes(edit.before));
   }
+});
+
+test("Every featured designer has one compact local WebP logo", async () => {
+  assert.deepEqual(Object.keys(logos), updates.highlights);
+  assert.equal(new Set(Object.values(logos)).size, updates.highlights.length);
+  let total = 0;
+  for (const slug of Object.values(logos)) {
+    assert.match(slug, /^[a-z-]+$/);
+    const bytes = await readFile(`public/images/designer-logos/${slug}.webp`);
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF");
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
+    total += bytes.length;
+  }
+  assert.ok(total < 80000, `Logo grid is ${total} bytes`);
 });
 
 test("Only approved text changes; headings, links, images and all blog/review content remain unchanged", () => {

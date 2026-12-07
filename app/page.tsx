@@ -19,6 +19,7 @@ import boutiquePhotos from "@/data/boutique-photos.json";
 import { ReviewStars } from "@/components/ReviewStars";
 import profiles from "@/data/business-profiles.json";
 import brands from "@/data/frame-brands.json";
+import brandLogos from "@/data/frame-brand-logos.json";
 import { FrameCollection } from "@/components/FrameCollection";
 
 export const metadata = contentMetadata(home);
@@ -175,7 +176,17 @@ export default function Home() {
       <section className="designer-band" aria-label="Designer eyewear brands">
         <p>Independent spirit. Exceptional designers.</p>
         <ul className="designer-names" aria-label="Featured frame designers">
-          {brands.highlights.map((brand) => <li key={brand}>{brand}</li>)}
+          {brands.highlights.map((brand) => (
+            <li key={brand}>
+              <Image
+                src={`/images/designer-logos/${brandLogos[brand as keyof typeof brandLogos]}.webp`}
+                alt={brand}
+                width={144}
+                height={40}
+                unoptimized
+              />
+            </li>
+          ))}
         </ul>
         <HomeCopy name="designers" />
       </section>

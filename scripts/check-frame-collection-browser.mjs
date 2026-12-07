@@ -5,6 +5,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 const base = process.env.TEST_BASE_URL || "http://localhost:3000";
 const photos = JSON.parse(await readFile("data/frame-photography.json", "utf8"));
 const brands = JSON.parse(await readFile("data/frame-brands.json", "utf8"));
+const logos = JSON.parse(await readFile("data/frame-brand-logos.json", "utf8"));
 const output = "public/tmp/prelaunch/browser";
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true,
@@ -44,13 +45,26 @@ try {
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       if (path === "/") {
-        const names = await page.locator(".designer-names li").allTextContents();
-        assert.deepEqual(names, brands.highlights);
+        const marks = page.locator(".designer-names img");
+        await page.locator(".designer-band").scrollIntoViewIfNeeded();
+        const rendered = await marks.evaluateAll(async (images) => Promise.all(images.map(async (image) => {
+          await image.decode();
+          return {
+            brand: image.alt,
+            src: new URL(image.currentSrc).pathname,
+            fits: getComputedStyle(image).objectFit === "contain",
+            width: image.naturalWidth,
+          };
+        })));
+        assert.deepEqual(rendered.map(({ brand }) => brand), brands.highlights);
+        for (const mark of rendered) {
+          assert.equal(mark.src, `/images/designer-logos/${logos[mark.brand]}.webp`);
+          assert.ok(mark.fits && mark.width > 100, mark.brand);
+        }
         const copy = await page.locator('[data-preserved-home="designers"]').innerText();
         for (const brand of brands.current) assert.ok(copy.includes(brand), brand);
         for (const name of brands.removed) assert.ok(!(await page.locator("main").innerText()).includes(name), name);
         assert.ok(await page.locator(".designer-names li").evaluateAll((nodes) => nodes.every((node) => node.scrollWidth <= node.clientWidth + 1)));
-        await page.locator(".designer-band").scrollIntoViewIfNeeded();
         await page.screenshot({ path: `${output}/brands-${width}.jpg`, type: "jpeg", quality: 85 });
       } else {
         const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
@@ -71,7 +85,7 @@ try {
   assert.equal(search.status(), 200);
   assert.ok((await search.text()).includes('href="/about-us/"'));
   assert.deepEqual(errors, []);
-  await writeFile("docs/frame-collection-verification.json", `${JSON.stringify({ checkedAt: new Date().toISOString(), base, checks, searchUsesUpdatedBrands: true, collectorsBlocked: true, browserErrors: errors, passed: true }, null, 2)}\n`);
+  await writeFile(process.env.FRAME_AUDIT_OUTPUT || "docs/frame-collection-verification.json", `${JSON.stringify({ checkedAt: new Date().toISOString(), base, checks, searchUsesUpdatedBrands: true, collectorsBlocked: true, browserErrors: errors, passed: true }, null, 2)}\n`);
   console.log(`PASS: ${checks.length} responsive frame collection checks; all original photographs loaded without cropping; updated search and schema; analytics blocked.`);
 } finally {
   await browser.close();
