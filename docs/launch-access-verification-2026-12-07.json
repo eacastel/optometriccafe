@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-07T18:47:33.135Z",
+  "scope": "Optometric-only Cloudflare readback; no production mutation",
+  "accountId": "5f5bcaba70223456cb29200f7a696de4",
+  "zoneId": "12058103cd91d99ec2c2e8874a788bde",
+  "privateSnapshotRoot": "private-exports/launch-2026-12-07/cloudflare-2026-12-07T18-46-21-592Z/",
+  "readOnly": true,
+  "dnsRecords": 13,
+  "activePageRules": 0,
+  "sslMode": "strict",
+  "exactWebRollbackSaved": true,
+  "singleRedirectInventory": "HTTP403: required read permission unavailable",
+  "bulkRedirectInventory": "HTTP403: applicable account rule/list inventory not verified",
+  "dnsWritePermission": "not exercised or certified by read-only requests",
+  "storageReserve": {
+    "minimumGiBPerFilesystem": 10,
+    "rootApproxFreeGiB": 6,
+    "agentStorageApproxFreeGiB": 9.6,
+    "freshBackupAndLocalBuild": "blocked by existing reserve guard"
+  },
+  "wordpressBackupBaseline": "December3 files/archive integrity + isolated67table SQL restore pass; fresh pre-switch backup pending",
+  "freshSourceDelta": "Not rerun December7; refresh immediately before the eventual switch",
+  "vercelProductionDomainInspection": "optometriccafe.com not attached under emilio-castellanos-projects; read-only CLI inspection, no domain changes",
+  "productionCutoverPerformed": false,
+  "artifacts": [
+    {
+      "name": "dns-1.json",
+      "bytes": 5765,
+      "sha256": "9240b17ce7e3ca069c5747a6065f2856dc1784a8b6c62c510e123aab9b37492c"
+    },
+    {
+      "name": "settings.json",
+      "bytes": 7031,
+      "sha256": "788f15b196480bb2d9b0fb3b7581b55b2d25c0fa4040f031ce27742bee2c4615"
+    },
+    {
+      "name": "page-rules.json",
+      "bytes": 72,
+      "sha256": "c4d375cfbfea596f71080a0da436c33b0b3ebadbc8731f50967b6c0ff8674f26"
+    }
+  ]
+}

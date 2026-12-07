@@ -21,5 +21,6 @@
   "launchAcceptance": { "applicationCommit": "532f12b", "tests": 96, "generatedRoutes": 57, "collectorBlockedAnalyticsChecks": 22, "reviewResponsiveChecks": 15, "renderedIntegrityPages": 51, "blogPosts": 26, "passed": true, "evidence": "launch-preflight-2026-12-03.json" },
   "productionCutoverApproved": true,
   "productionCutoverPerformed": false,
-  "remainingDependency": "Authenticated Avanti Cloudflare access for private DNS/redirect export, reconciliation and exact rollback settings before the production switch. Production-domain and actual analytics-ingestion checks follow cutover."
+  "latestAccessEvidence": "launch-access-verification-2026-12-07.json",
+  "remainingDependency": "Cloudflare identity/DNS/settings/Page Rules readback and exact private web rollback snapshot now saved. Single Redirect and account Bulk Redirect reads return 403; Analytics is coordinating missing permissions or an applicable-rule export. Aurora free space is below the standing 10 GiB reserve, preventing the fresh backup/local build. Refresh source delta/backup, finish redirect reconciliation and configure the production domain before switching; production-domain and actual analytics-ingestion checks follow cutover."
 }
