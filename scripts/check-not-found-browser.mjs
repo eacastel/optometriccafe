@@ -51,7 +51,10 @@ try {
         await img.decode();
         return { url: img.currentSrc, width: img.naturalWidth };
       });
-      assert.equal(source.url, new URL("/images/optical-404.svg", base).href);
+      const artUrl = new URL(source.url);
+      assert.equal(artUrl.origin, base.origin);
+      assert.equal(artUrl.pathname, "/images/optical-404.svg");
+      assert.ok([...artUrl.searchParams.keys()].every((key) => key === "dpl"));
       assert.equal(source.width, 520);
       if (width <= 760) {
         const artBox = await art.boundingBox();
