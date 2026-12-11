@@ -45,6 +45,19 @@ try {
         assert.ok(await link.isVisible(), name);
         assert.equal(await link.getAttribute("href"), path);
       }
+      const art = page.getByRole("img", { name: "Eyeglasses with one amber lens lifted out of its frame" });
+      assert.ok(await art.isVisible());
+      const source = await art.evaluate(async (img) => {
+        await img.decode();
+        return { url: img.currentSrc, width: img.naturalWidth };
+      });
+      assert.equal(source.url, new URL("/images/optical-404.svg", base).href);
+      assert.equal(source.width, 520);
+      if (width <= 760) {
+        const artBox = await art.boundingBox();
+        const linksBox = await recoveryNav.boundingBox();
+        assert.ok(artBox.y >= linksBox.y + linksBox.height, "Recovery links precede the illustration on mobile");
+      }
     }
 
     await page.screenshot({ path: `${output}/404-${width}.png` });
@@ -70,7 +83,7 @@ try {
       const response = await context.request.head(new URL(path, base).href, { maxRedirects: 0 });
       assert.ok([403, 404].includes(response.status()), `${path}: ${response.status()}`);
     }
-    console.log(`PASS ${width}px: three real branded 404s, responsive recovery links, keyboard access, valid routes and 301 preserved`);
+    console.log(`PASS ${width}px: three real branded 404s, local optical illustration, recovery links, keyboard access, valid routes and 301 preserved`);
     await context.close();
   }
 } finally {

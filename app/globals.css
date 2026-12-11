@@ -1377,6 +1377,27 @@ figcaption {
   max-width: 800px;
   font-size: 16px;
 }
+.not-found-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+  align-items: center;
+  gap: 24px;
+}
+.not-found-art {
+  display: block;
+  justify-self: center;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+@media (max-width: 760px) {
+  .not-found-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .not-found-art {
+    max-width: 330px;
+  }
+}
 .content-featured-image {
   max-width: 1000px;
   margin: 40px auto 0;
