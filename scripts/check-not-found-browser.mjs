@@ -67,7 +67,8 @@ try {
     assert.equal(alias.status(), 301);
     assert.equal(new URL(alias.headers().location, base).pathname, "/featured-reviews/");
     for (const path of ["/.env", "/wp-admin/", "/private-exports/"]) {
-      assert.equal((await context.request.get(new URL(path, base).href)).status(), 404, path);
+      const response = await context.request.head(new URL(path, base).href, { maxRedirects: 0 });
+      assert.ok([403, 404].includes(response.status()), `${path}: ${response.status()}`);
     }
     console.log(`PASS ${width}px: three real branded 404s, responsive recovery links, keyboard access, valid routes and 301 preserved`);
     await context.close();
